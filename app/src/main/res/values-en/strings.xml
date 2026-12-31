@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Herbarium</string>
+    <string name="notification_listener_label">Herbarium · Media Control</string>
+    <string name="accessibility_service_label">Herbarium · Lock &amp; Capture</string>
+    <string name="accessibility_service_description">Allows double-tap screen lock, opening notifications, and temporarily capturing the desktop while editing the depth clock eraser.</string>
+</resources>

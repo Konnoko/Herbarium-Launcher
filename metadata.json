@@ -1,0 +1,6 @@
+{
+  "name": "Herbarium",
+  "description": "Launcher ligero y minimalista estilo Notion con páginas personalizables, dock dinámico, cajón inteligente, widgets de música y sistema, carpetas y editor de iconos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
