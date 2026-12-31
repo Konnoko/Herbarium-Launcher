@@ -1,68 +1,60 @@
 # Herbarium
 
-Launcher minimalista para Android construido con **Kotlin** y **Jetpack Compose**, con estética cálida de papel y tinta (*Paper & Slate*), personalización profunda para vertical y horizontal, widgets propios de música, reloj con efecto de profundidad y batería Bluetooth.
+A minimalist Android launcher built with **Kotlin** and **Jetpack Compose**, featuring a warm paper-and-ink aesthetic (*Paper & Slate*), independent portrait and landscape customization, built-in music widgets, a depth-effect clock, and Bluetooth battery monitoring.
 
 ---
 
-## Características principales
+## Key Features
 
-- **Escritorio flexible por orientación**
-  - Cuadrículas configurables de forma independiente para modo vertical y horizontal (o sincronizadas).
-  - Páginas personalizables con selección de pantalla principal predeterminada.
-  - Fondos de pantalla propios con recorte/zoom integrado, opción de fondo independiente en horizontal, oscurecimiento graduable y desenfoque suave al volver al inicio (*elementos* o *pantalla completa*).
+- **Orientation-Aware Home Screen**
+  - Configure home grids independently for portrait and landscape modes (or keep them synced).
+  - Customize pages and choose your default home screen per orientation.
+  - Use custom wallpapers with built-in crop/zoom framing, optional separate landscape wallpapers, adjustable darkening, and a smooth blur transition when returning home (*elements only* or *full screen*).
 
-- **Dock dinámico**
-  - Estilos predefinidos (*Tarjeta*, *Cristal flotante*, *Línea minimalista*) con control de opacidad, radio, borde, elevación y efecto cristal.
-  - Dimensiones, ancho, elevación inferior y posición independientes en vertical y horizontal.
-  - Carpetas separadoras anclables directamente en el dock y gesto opcional de doble toque para ocultar el escritorio.
+- **Dynamic Dock**
+  - Preset visual styles (*Card*, *Floating glass*, *Minimal outline*) with customizable opacity, corner radius, border width, elevation, and frost effect.
+  - Independent dimensions, width, bottom offset, and alignment for portrait and landscape.
+  - Pin separator folders directly inside the dock, plus an optional double-tap gesture to hide desktop icons.
 
-- **Reloj con efecto de profundidad (*Depth Clock*)**
-  - Reloj editorial que puede ocultarse detrás de elementos del fondo de pantalla.
-  - Recorte automático y editor manual de precisión con borrador por goma (*Edit eraser mask*).
-  - Tipografías, opacidad, formato 12/24 h y accesos directos configurables al tocar la hora o la fecha.
+- **Depth Clock Widget**
+  - Editorial clock widget that can tuck naturally behind foreground subjects of your wallpaper.
+  - Automatic depth cutout with an on-device manual **Edit eraser mask** tool for fine-tuning edges.
+  - Configurable font styles, opacity, 12/24-hour format, and custom tap shortcuts for time and date.
 
-- **Widgets propios y del sistema**
-  - **Widgets de música:** Horizontal, estante musical, barra compacta, carátula, controles, carátula + info y widget transparente personalizable (*Style & layout* con alineación e indicador *Now playing...*).
-  - **Widget Bluetooth:** Muestra dispositivos conectados (auriculares, relojes, altavoces) y su nivel de batería, con alias e icono personalizables.
-  - **Widgets de Android:** Soporte para redimensionar y enviar widgets al frente o detrás de los iconos.
+- **Built-In & System Widgets**
+  - **Music Widgets:** Wide, shelf, slim bar, cover art, controls, cover + info, and a customizable transparent widget (*Style & layout* with text alignment and a *Now playing...* indicator).
+  - **Bluetooth Widget:** Displays connected audio devices and wearables with their battery level, plus custom names and device icons.
+  - **Android App Widgets:** Resize system widgets and layer them behind or in front of icons.
 
-- **Cajón de aplicaciones e iconos**
-  - Orden alfabético A–Z o personalizado, carpetas en escritorio y cajón, y búsqueda instantánea (incluyendo apps ocultas).
-  - Soporte para paquetes de iconos, formas adaptativas globales o por zona (Inicio / Dock / Cajón), etiquetas configurables y contadores de notificaciones personalizables en color y posición.
+- **App Drawer & Icons**
+  - Alphabetical A–Z or custom ordering, folders in both Home and Drawer, and instant search (including hidden apps).
+  - Third-party icon pack support, adaptive icon shapes globally or per zone (*Home* / *Dock* / *Drawer*), label controls, and customizable notification count badges (color & position).
 
-- **Detalles de experiencia**
-  - Asistente inicial guiado (*Setup Guide*) en verde musgo para permisos, fondo, reloj y selección de apps.
-  - Avisos flotantes de acciones (*Action notifications*) configurables en la parte superior o emergiendo desde el dock.
-  - Bilingüe completo (**Español** / **English**) y temas **Claro**, **Oscuro** o **Automático**.
-
----
-
-## Permisos opcionales
-
-Herbarium funciona sin permisos intrusivos; cada permiso habilita únicamente funciones puntuales:
-
-- **Acceso a notificaciones:** carátula y controles multimedia en los widgets de música, más contadores en iconos.
-- **Dispositivos cercanos (Bluetooth):** detección de auriculares/accesorios y porcentaje de batería.
-- **Accesibilidad:** doble toque para bloquear pantalla, deslizar hacia abajo para abrir notificaciones y captura limpia al editar la máscara del reloj.
+- **Thoughtful Experience**
+  - Guided moss-green **Setup Guide** for permissions, wallpaper framing, depth clock configuration, and initial app selection.
+  - Optional floating action notifications (*Top* or emerging smoothly from behind the dock).
+  - Full **English** and **Spanish** localization, with **Light**, **Dark**, and **Auto** themes.
 
 ---
 
-## Compilación
+## Optional Permissions
 
-### Requisitos
+Herbarium keeps permissions strictly optional; each one only enables its corresponding feature:
+
+- **Notification Access:** Album art and playback controls for music widgets, plus notification count badges on app icons.
+- **Nearby Devices (Bluetooth):** Detecting connected headphones, speakers, or watches and reading their battery percentage.
+- **Accessibility:** Double-tap to lock the screen, swipe down to expand notifications, and clean screen capture while editing the clock eraser mask.
+
+---
+
+## Building
+
+### Requirements
 - JDK 21
-- Android SDK (compileSdk 37 / minSdk 24)
-- Gradle Wrapper incluido (`./gradlew`)
+- Android SDK (`compileSdk` 37 / `minSdk` 24)
+- Included Gradle Wrapper (`./gradlew`)
 
-### Compilar APK Release localmente
+### Build a Release APK Locally
 ```bash
 ./gradlew :app:assembleRelease
 ```
-
-### GitHub Actions (Release automático)
-El repositorio incluye `.github/workflows/build-release.yml`, que compila el APK en modo **release** en cada push a `main`/`master`, al crear un tag `v*` o manualmente desde la pestaña **Actions**.
-
-Para firmar siempre con tu propia llave, agrega estos secretos en **Settings → Secrets and variables → Actions**:
-- `KEYSTORE_BASE64`: tu archivo `.jks` codificado en Base64 (con alias `upload`)
-- `STORE_PASSWORD`: contraseña del keystore
-- `KEY_PASSWORD`: contraseña de la llave
